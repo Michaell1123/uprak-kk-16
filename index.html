@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>uprak kk 16</title>
+    <title>Portal E-Learning TKJ - Kelana Kurnia Akbar</title>
     <style>
         :root {
             --bg-dark: #090d16;
-            --card-bg: rgba(17, 24, 39, 0.75);
+            --card-bg: rgba(17, 24, 39, 0.85);
             --accent-green: #10b981;
             --accent-blue: #0ea5e9;
             --text-main: #f8fafc;
@@ -29,15 +29,118 @@
             padding: 20px;
         }
 
-        .container {
-            max-width: 900px;
+        /* Halaman Pembuka (Welcome Screen) */
+        #welcomeScreen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 40px);
+            text-align: center;
+        }
+
+        .welcome-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 45px 35px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card h1 {
+            font-size: 2.1rem;
+            background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .student-info {
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 30px;
+        }
+
+        .student-info .name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .student-info .class {
+            font-size: 0.95rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .enter-btn, .back-btn {
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .enter-btn:hover, .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.4);
+        }
+
+        .back-btn {
+            background: #334155;
+            width: auto;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Container Dashboard & Detail Materi */
+        .portal-container {
+            max-width: 1000px;
             margin: 0 auto;
+            display: none;
+        }
+
+        .portal-container.visible {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
         }
 
         header {
             text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
+            margin-bottom: 35px;
+            padding: 25px;
             background: var(--card-bg);
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
@@ -46,7 +149,7 @@
         }
 
         header h1 {
-            font-size: 2rem;
+            font-size: 2.2rem;
             background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -55,74 +158,116 @@
 
         header p {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 1rem;
         }
 
-        .nav-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            overflow-x: auto;
-            padding-bottom: 5px;
+        .user-pill {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 16px;
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #e0f2fe;
         }
 
-        .tab-btn {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 10px 18px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-            flex: 1;
-            text-align: center;
+        /* Grid Kartu Menu Dashboard */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
         }
 
-        .tab-btn.active, .tab-btn:hover {
-            background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
-            color: white;
-            border-color: transparent;
-            transform: translateY(-2px);
-        }
-
-        .content-card {
+        .portal-card {
             background: var(--card-bg);
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .portal-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .portal-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .card-btn {
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: opacity 0.2s;
+        }
+
+        .card-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Tampilan Konten Materi Lengkap */
+        .content-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
             display: none;
         }
 
-        .content-card.active {
+        .content-section.active {
             display: block;
             animation: fadeIn 0.4s ease-in-out;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         h2 {
-            font-size: 1.4rem;
+            font-size: 1.6rem;
             color: var(--accent-blue);
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
+            padding-bottom: 10px;
         }
 
-        p, ul {
-            font-size: 0.95rem;
-            line-height: 1.6;
+        h3.sub-heading {
+            font-size: 1.25rem;
+            color: var(--accent-green);
+            margin-top: 30px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent-green);
+            padding-left: 10px;
+        }
+
+        p, ul, ol {
+            font-size: 0.98rem;
+            line-height: 1.7;
             color: #cbd5e1;
             margin-bottom: 15px;
         }
 
-        ul {
+        ul, ol {
             padding-left: 20px;
         }
 
@@ -130,155 +275,213 @@
             margin-bottom: 8px;
         }
 
-        /* Interactive Ping Simulator */
-        .simulator-box {
+        code {
+            background: rgba(2, 6, 23, 0.9);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: #34d399;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            border: 1px solid #1e293b;
+        }
+
+        pre {
             background: #020617;
             border: 1px solid #1e293b;
-            border-radius: 10px;
             padding: 15px;
-            margin-top: 15px;
-        }
-
-        .simulator-controls {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        input {
-            flex: 1;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #334155;
-            background: #0f172a;
-            color: white;
-        }
-
-        button.action-btn {
-            background: var(--accent-green);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: opacity 0.2s;
-        }
-
-        button.action-btn:hover {
-            opacity: 0.9;
-        }
-
-        .console-output {
-            background: #000;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
             color: #34d399;
-            padding: 12px;
-            border-radius: 6px;
             font-family: 'Courier New', Courier, monospace;
-            font-size: 0.85rem;
-            min-height: 80px;
-            max-height: 120px;
-            overflow-y: auto;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
+<!-- ================= 1. HALAMAN PEMBUKA ================= -->
+<div id="welcomeScreen">
+    <div class="welcome-card">
+        <span class="badge">TEKNIK KOMPUTER & JARINGAN</span>
+        <h1>Portal E-Learning TKJ</h1>
+        <p class="subtitle">Modul Pembelajaran Komprehensif: MikroTik, IP Subnetting/Supernetting, & Web Programming</p>
+        
+        <div class="student-info">
+            <div class="name">Kelana Kurnia Akbar</div>
+            <div class="class">Kelas XI TKJ 3</div>
+        </div>
+
+        <button class="enter-btn" onclick="enterMainPortal()">Masuk ke Dashboard &rarr;</button>
+    </div>
+</div>
+
+<!-- ================= 2. DASHBOARD UTAMA (PORTAL MENU) ================= -->
+<div id="dashboardPortal" class="portal-container">
     <header>
-        <h1>Modul Pembelajaran TKJ</h1>
-        <p>Eksplorasi Teknologi Jaringan Komputer, Infrastruktur, dan Administrasi Sistem</p>
+        <h1>Dashboard Modul Pembelajaran TKJ</h1>
+        <p>Pilih modul materi di bawah ini untuk mengakses materi pembelajaran lengkap secara mendalam</p>
+        <div class="user-pill">Siswa: <strong>Kelana Kurnia Akbar</strong> | <strong>XI TKJ 3</strong></div>
     </header>
 
-    <!-- Menu Navigasi Materi (Diringkas Menjadi 3) -->
-    <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab(event, 'materi1')">1. Infrastruktur & Topologi</button>
-        <button class="tab-btn" onclick="switchTab(event, 'materi2')">2. Server & Fiber Optic</button>
-        <button class="tab-btn" onclick="switchTab(event, 'materi3')">3. Routing & Simulasi</button>
-    </div>
-
-    <!-- Konten Materi 1: Gabungan LAN, WAN, & Topologi -->
-    <div id="materi1" class="content-card active">
-        <h2>Infrastruktur Jaringan LAN, WAN & Topologi</h2>
-        <p>Jaringan komputer adalah sistem yang menghubungkan beberapa perangkat komputer agar dapat saling berbagi sumber daya, data, dan informasi secara efisien.</p>
-        <ul>
-            <li><strong>LAN (Local Area Network):</strong> Jaringan komputer yang mencakup wilayah kecil, seperti dalam satu ruangan, kantor, atau laboratorium sekolah menggunakan media kabel UTP atau Wi-Fi lokal.</li>
-            <li><strong>WAN (Wide Area Network):</strong> Jaringan yang mencakup area geografis yang sangat luas, antar kota, hingga antar negara, umumnya menggunakan teknologi router dan leased line.</li>
-            <li><strong>Topologi Jaringan:</strong> Pola hubungan antar perangkat dalam jaringan, meliputi topologi Star (Bintang), Bus, Ring, Mesh, dan Tree yang menentukan alur komunikasi data.</li>
-        </ul>
-    </div>
-
-    <!-- Konten Materi 2: Gabungan Fiber Optic & Server Linux -->
-    <div id="materi2" class="content-card">
-        <h2>Teknologi Fiber Optic & Server Linux</h2>
-        <p>Mempelajari media transmisi cahaya berkecepatan tinggi serta dasar pengelolaan layanan server jaringan berbasis sistem operasi teks (CLI).</p>
-        <ul>
-            <li><strong>Fiber Optic:</strong> Media transmisi data menggunakan serat kaca/plastik halus. Terdiri dari <em>Single-Mode</em> (jarak jauh/antar kota) dan <em>Multi-Mode</em> (jarak dekat/antar gedung).</li>
-            <li><strong>DHCP Server:</strong> Layanan otomatisasi yang mendistribusikan alamat IP kepada setiap komputer klien di dalam jaringan.</li>
-            <li><strong>DNS Server (BIND9) & Web Server:</strong> DNS menerjemahkan IP numerik menjadi nama domain (misal: <code>smk.sch.id</code>), sementara Web Server (Apache/Nginx) menyiarkan halaman web via HTTP/HTTPS.</li>
-        </ul>
-    </div>
-
-    <!-- Konten Materi 3: Gabungan Routing, Subnetting, & Simulasi Ping -->
-    <div id="materi3" class="content-card">
-        <h2>Routing, Subnetting & Simulasi Jaringan</h2>
-        <p>Routing adalah proses pengiriman paket data antar jaringan, sementara subnetting memecah jaringan besar menjadi sub-jaringan yang lebih terstruktur.</p>
-        <ul>
-            <li><strong>IPv4 & CIDR:</strong> Alamat pengenal unik perangkat (contoh: <code>192.168.1.1</code>) dengan penulisan prefiks subnet mask seperti <code>/24</code> (<code>255.255.255.0</code>).</li>
-            <li><strong>Routing Statis & Dinamis:</strong> Konfigurasi jalur paket data secara manual oleh admin ataupun secara otomatis oleh protokol dinamis (OSPF/BGP).</li>
-        </ul>
-
-        <!-- Simulator Ping dipindah ke Materi 3 -->
-        <div class="simulator-box">
-            <p style="margin-bottom: 8px; font-weight: bold; color: var(--accent-green);">Simulasi Perintah Jaringan (Ping Test)</p>
-            <div class="simulator-controls">
-                <input type="text" id="targetIp" value="192.168.10.1" placeholder="Masukkan IP Target...">
-                <button class="action-btn" onclick="runPing()">Tes Ping</button>
+    <div class="portal-grid">
+        <!-- Kartu 1 -->
+        <div class="portal-card">
+            <div>
+                <h3>1. Modul Lengkap MikroTik RouterOS</h3>
+                <p>Mulai dari pengenalan kernel RouterOS, metode akses (WinBox, WebFig, CLI), konfigurasi interface, DHCP, NAT Masquerade, hingga dasar manajemen bandwith (Simple Queue).</p>
             </div>
-            <div id="consoleLog" class="console-output">
-                Ketik alamat IP tujuan lalu klik "Tes Ping" untuk memulai pengujian jaringan...
+            <button class="card-btn" onclick="openModule('modul1')">Buka Modul MikroTik &rarr;</button>
+        </div>
+
+        <!-- Kartu 2 -->
+        <div class="portal-card">
+            <div>
+                <h3>2. Modul IPv4, IPv6, Subnetting & Supernetting</h3>
+                <p>Kajian mendalam rumus subnetting CIDR IPv4, cara menentukan Network ID, Broadcast, Range IP Host, teknik Supernetting (Aggregation), serta migrasi arsitektur IPv6.</p>
             </div>
+            <button class="card-btn" onclick="openModule('modul2')">Buka Modul IP & Subnetting &rarr;</button>
+        </div>
+
+        <!-- Kartu 3 -->
+        <div class="portal-card">
+            <div>
+                <h3>3. Modul Web Development (HTML, CSS, PHP)</h3>
+                <p>Panduan terstruktur membangun halaman web dari dasar tag HTML, styling estetika menggunakan CSS modern, hingga logika pemrograman interaktif server-side menggunakan PHP.</p>
+            </div>
+            <button class="card-btn" onclick="openModule('modul3')">Buka Modul Web Dev &rarr;</button>
         </div>
     </div>
 </div>
 
+<!-- ================= 3. DETAIL KONTEN: MODUL MIKROTIK ================= -->
+<div id="modul1" class="portal-container">
+    <button class="back-btn" onclick="backToDashboard()">&larr; Kembali ke Dashboard</button>
+    <div class="content-section active">
+        <h2>Modul 1: Administrasi & Konfigurasi MikroTik RouterOS</h2>
+        <p>MikroTik RouterOS adalah sistem operasi berbasis Linux kernel yang dirancang khusus untuk mengubah perangkat keras komputer biasa atau RouterBoard menjadi router jaringan yang tangguh, stabil, dan kaya fitur.</p>
+
+        <h3 class="sub-heading">1. Metode Akses & Manajemen Router</h3>
+        <p>Sebelum melakukan konfigurasi, seorang administrator jaringan harus mengetahui cara mengakses sistem MikroTik. Terdapat tiga metode utama yang sering digunakan:</p>
+        <ul>
+            <li><strong>WinBox (GUI berbasis Windows):</strong> Aplikasi utilitas grafis resmi yang sangat populer karena kemudahan penggunaannya. Dapat diakses menggunakan IP Address maupun MAC Address (Layer 2).</li>
+            <li><strong>WebFig:</strong> Antarmuka konfigurasi berbasis browser web yang memiliki tata letak hampir identik dengan WinBox, memudahkan konfigurasi tanpa perlu menginstal aplikasi tambahan.</li>
+            <li><strong>Command Line Interface (CLI):</strong> Akses berbasis teks penuh yang sangat efisien untuk mengeksekusi perintah massal atau membuat script otomatisasi jaringan melalui protokol SSH, Telnet, atau kabel serial.</li>
+        </ul>
+
+        <h3 class="sub-heading">2. Konfigurasi Dasar (Basic Setup & IP Addressing)</h3>
+        <p>Langkah awal yang wajib dilakukan saat merakit jaringan baru meliputi identifikasi port interface fisik (misalnya <code>ether1-gateway</code> untuk internet dan <code>ether2-local</code> untuk jaringan lokal LAN).</p>
+        <p>Contoh perintah CLI untuk menambahkan IP Address pada interface lokal:</p>
+        <pre>/ip address add address=192.168.10.1/24 interface=ether2-local</pre>
+        <p>Selain itu, konfigurasi DNS server wajib diaktifkan agar router mampu menerjemahkan alamat domain internet:</p>
+        <pre>/ip dns set servers=8.8.8.8,1.1.1.1 allow-remote-requests=yes</pre>
+
+        <h3 class="sub-heading">3. Network Address Translation (NAT) & Firewall</h3>
+        <p>NAT Masquerade adalah fitur krusial yang berfungsi untuk menterjemahkan IP lokal/privat client agar dapat terkoneksi ke internet publik menggunakan satu alamat IP publik pada interface WAN.</p>
+        <pre>/ip firewall nat add chain=srcnat action=masquerade out-interface=ether1-gateway</pre>
+        <p>Di sisi lain, <strong>Firewall Filter Rules</strong> berfungsi untuk menyaring paket data yang masuk (input), keluar (output), atau melewati router (forward) demi menjaga keamanan jaringan dari ancaman luar.</p>
+
+        <h3 class="sub-heading">4. Manajemen Bandwidth (Simple Queue)</h3>
+        <p>MikroTik menyediakan fitur QoS (Quality of Service) untuk membatasi kecepatan unduh (download) dan unggah (upload) setiap client agar penggunaan bandwidth di dalam jaringan sekolah atau kantor dapat terdistribusi secara adil.</p>
+    </div>
+</div>
+
+<!-- ================= 4. DETAIL KONTEN: MODUL IP & SUBNETTING ================= -->
+<div id="modul2" class="portal-container">
+    <button class="back-btn" onclick="backToDashboard()">&larr; Kembali ke Dashboard</label>
+    <div class="content-section active">
+        <h2>Modul 2: IPv4, IPv6, Subnetting & Supernetting</h2>
+        <p>Pengalamatan IP (IP Addressing) merupakan fondasi utama komunikasi data dalam jaringan komputer. Pemahaman mendalam mengenai struktur bit dan perhitungan alokasi blok jaringan sangat menentukan efisiensi performa routing.</p>
+
+        <h3 class="sub-heading">1. Struktur IPv4 & Konsep Subnetting (CIDR)</h3>
+        <p>IPv4 terdiri dari 32-bit yang dibagi menjadi 4 oktet (setiap oktet bernilai 8-bit). Karena keterbatasan jumlah ketersediaan alamat IPv4 di dunia, teknik <strong>Subnetting</strong> diterapkan untuk memecah jaringan besar menjadi sub-jaringan (subnet) yang lebih kecil.</p>
+        <ul>
+            <li><strong>CIDR (Classless Inter-Domain Routing):</strong> Notasi penulisan prefiks untuk menentukan panjang bit network mask (contoh: <code>/24</code> berarti 24 bit pertama digunakan untuk network ID, menyisakan 8 bit untuk host).</li>
+            <li><strong>Total Host Usable:</strong> Dihitung dengan rumus matematika $2^{(32 - n)} - 2$ (di mana $n$ adalah angka prefiks CIDR; angka 2 dikurangi untuk Network ID dan Broadcast Address yang tidak bisa dipakai host).</li>
+            <li><strong>Contoh Jaringan /24:</strong> Netmask <code>255.255.255.0</code> menghasilkan total 256 alamat IP, dengan 254 IP aktif yang bisa digunakan oleh komputer client atau perangkat jaringan.</li>
+        </ul>
+
+        <h3 class="sub-heading">2. Supernetting (CIDR Aggregation)</h3>
+        <p>Supernetting adalah kebalikan dari subnetting. Teknik ini menggabungkan beberapa blok jaringan kecil yang saling berdampingan menjadi satu blok rute tunggal yang lebih besar.</p>
+        <ul>
+            <li><strong>Tujuan Utama:</strong> Meringankan beban dan ukuran tabel routing (routing table) pada router backbone skala besar sehingga proses pencarian rute paket data menjadi jauh lebih cepat.</li>
+            <li><strong>Prinsip Kerja:</strong> Memperkecil nilai prefiks CIDR (misal menggabungkan beberapa blok jaringan /26 menjadi satu rute blok /24).</li>
+        </ul>
+
+        <h3 class="sub-heading">3. Arsitektur Generasi IPv6</h3>
+        <p>Guna mengatasi krisis habisnya kuota alamat IPv4, protokol IPv6 dikembangkan dengan panjang pengalamatan mencapai 128-bit.</p>
+        <ul>
+            <li><strong>Format Penulisan:</strong> Ditulis dalam format heksadesimal yang dipisahkan oleh titik dua (<code>:</code>) ke dalam 8 kelompok (contoh: <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>).</li>
+            <li><strong>Penyederhanaan Alamat (Compression):</strong> Blok angka nol berurutan dapat diringkas menggunakan tanda double colon (<code>::</code>) sekali dalam satu alamat (contoh: <code>2001:db8::1</code>).</li>
+            <li><strong>Keunggulan Utama:</strong> Tidak memerlukan NAT lagi karena kapasitas alamat yang hampir tak terbatas, dilengkapi sistem keamanan terintegrasi (IPsec), serta fitur autokonfigurasi perangkat secara mandiri (SLAAC).</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================= 5. DETAIL KONTEN: MODUL WEB DEV ================= -->
+<div id="modul3" class="portal-container">
+    <button class="back-btn" onclick="backToDashboard()">&larr; Kembali ke Dashboard</button>
+    <div class="content-section active">
+        <h2>Modul 3: Dasar Pemrograman Web (HTML, CSS, & PHP)</h2>
+        <p>Keterampilan pengembangan web sangat penting dikuasai oleh siswa TKJ, terutama ketika membangun portal monitoring jaringan lokal, sistem manajemen hotspot login page, atau server aplikasi berbasis web mandiri.</p>
+
+        <h3 class="sub-heading">1. HTML (HyperText Markup Language)</h3>
+        <p>HTML bertindak sebagai kerangka atau struktur dasar dari sebuah halaman web. HTML menggunakan elemen atau tag untuk menyusun teks, heading, paragraf, tabel, gambar, dan formulir input.</p>
+        <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;title&gt;Portal Web Kelana&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Praktikum Jaringan Web TKJ&lt;/h1&gt;
+    &lt;p&gt;Memahami struktur dasar elemen HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <h3 class="sub-heading">2. CSS (Cascading Style Sheets)</h3>
+        <p>CSS digunakan untuk mempercantik tampilan visual web, mulai dari pengaturan warna latar belakang, jenis huruf (font), penataan kotak layout, hingga efek animasi responsif di berbagai ukuran layar perangkat.</p>
+        <ul>
+            <li><strong>Selector & Properti:</strong> Menargetkan elemen HTML tertentu lalu menerapkan aturan estetika (misal mengubah warna teks menjadi hijau neon atau memberikan efek transparan blur kaca).</li>
+            <li><strong>Flexbox & Grid:</strong> Teknologi modern untuk menyusun tata letak komponen website agar tersusun rapi secara fleksibel.</li>
+        </ul>
+
+        <h3 class="sub-heading">3. PHP (Hypertext Preprocessor)</h3>
+        <p>PHP adalah bahasa pemrograman skrip sisi server (server-side scripting) yang dieksekusi di dalam server web (seperti Apache/Nginx) sebelum hasilnya dikirimkan ke web browser client.</p>
+        <pre>&lt;?php
+    $nama_siswa = "Kelana Kurnia Akbar";
+    $kelas = "XI TKJ 3";
+    echo "Selamat datang, $nama_siswa dari kelas $kelas berhasil menjalankan script PHP di server lokal!";
+?&gt;</pre>
+            <p>Dengan PHP, pengembang dapat membuat logika program dinamis, memproses form login admin router, menghubungkan aplikasi ke database MySQL, hingga mengelola sistem manajemen jaringan berbasis web secara aman.</p>
+    </div>
+</div>
+
 <script>
-    // Fungsi untuk berpindah tab materi
-    function switchTab(evt, materiId) {
-        const cards = document.querySelectorAll('.content-card');
-        cards.forEach(card => card.classList.remove('active'));
-
-        const buttons = document.querySelectorAll('.tab-btn');
-        buttons.forEach(btn => btn.classList.remove('active'));
-
-        document.getElementById(materiId).classList.add('active');
-        evt.currentTarget.classList.add('active');
+    // Fungsi untuk masuk dari halaman pembuka ke dashboard utama
+    function enterMainPortal() {
+        document.getElementById('welcomeScreen').style.display = 'none';
+        document.getElementById('dashboardPortal').classList.add('visible');
     }
 
-    // Simulasi interaktif perintah ping terminal
-    function runPing() {
-        const ip = document.getElementById('targetIp').value.trim();
-        const consoleLog = document.getElementById('consoleLog');
+    // Fungsi untuk membuka modul materi spesifik dari dashboard
+    function openModule(modulId) {
+        document.getElementById('dashboardPortal').classList.remove('visible');
+        document.getElementById(modulId).classList.add('visible');
+        window.scrollTo(0, 0);
+    }
 
-        if (!ip) {
-            consoleLog.innerHTML = "Error: Masukkan alamat IP tujuan terlebih dahulu!";
-            return;
-        }
+    // Fungsi untuk kembali ke dashboard utama dari halaman materi detail
+    function backToDashboard() {
+        const modules = document.querySelectorAll('.portal-container');
+        modules.forEach(mod => mod.classList.remove('visible'));
 
-        consoleLog.innerHTML = `Pinging ${ip} with 32 bytes of data:<br>`;
-        
-        let count = 0;
-        const interval = setInterval(() => {
-            count++;
-            if (count <= 4) {
-                const timeMs = Math.floor(Math.random() * 15) + 5;
-                consoleLog.innerHTML += `Reply from ${ip}: bytes=32 time=${timeMs}ms TTL=118<br>`;
-                consoleLog.scrollTop = consoleLog.scrollHeight;
-            } else {
-                consoleLog.innerHTML += `--- Ping statistics for ${ip} ---<br>Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)`;
-                clearInterval(interval);
-            }
-        }, 500);
+        document.getElementById('dashboardPortal').classList.add('visible');
+        window.scrollTo(0, 0);
     }
 </script>
 
